@@ -42,9 +42,10 @@ print('BENCHMARK_RESULT=' + verdict(), flush=True)
 
 
 class Guest:
-    def __init__(self, path):
+    def __init__(self, path, fuel=FUEL):
         import wasmtime as w
         self.w = w
+        self.fuel = fuel
         if not path.is_file():
             raise FileNotFoundError(f'Download {WASM} to {path} first')
         raw = path.read_bytes()
@@ -67,7 +68,7 @@ class Guest:
             return len(chunk)
 
         with w.Store(self.engine) as store:
-            store.set_fuel(FUEL)
+            store.set_fuel(self.fuel)
             store.set_limits(memory_size=MEMORY, instances=1)
             wasi = w.WasiConfig()
             wasi.argv = ['python','-I','-B','-c',GUEST,code,test,entry]
@@ -94,8 +95,9 @@ def main():
     parser.add_argument('--archive',type=Path)
     parser.add_argument('--wasm',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
+    parser.add_argument('--sensitivity',action='store_true',help='Repeat all tests with ten times the fuel')
     args = parser.parse_args()
-    guest = Guest(args.wasm)
+    guest = Guest(args.wasm,FUEL*(10 if args.sensitivity else 1))
     toy = 'def check(f):\n    assert f(2)==4'
     for code,expected in [('def f(n): return n*2','pass'), ('def f(n): return n+1','assertion'),
                           ('def f():','syntax'),('pass','missing')]:
@@ -118,7 +120,8 @@ def main():
                            reference=reference,generated=generated))
         if (i+1)%20==0:
             print(i+1,'tasks checked',flush=True)
-    write(ROOT/'data/quality.csv',scores)
+    name = 'quality_10x.csv' if args.sensitivity else 'quality.csv'
+    write(ROOT/'data'/name,scores)
 
 
 if __name__=='__main__':

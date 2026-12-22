@@ -1,0 +1,189 @@
+{
+  "batch_wins": 25,
+  "bootstrap95": [
+    1.230583905566118,
+    1.305016619520347
+  ],
+  "excluded_batches": [],
+  "exploratory_tests": {
+    "capped_pass": 0,
+    "generated": {
+      "assertion": 15,
+      "pass": 77,
+      "runtime": 4,
+      "syntax": 4
+    },
+    "reference": {
+      "limit_or_trap": 1,
+      "pass": 99
+    }
+  },
+  "failed_attempts": 0,
+  "four": {
+    "above_25": 22,
+    "active_n": 100,
+    "active_over_25": 0,
+    "active_tps": {
+      "max": 13.517317241679818,
+      "median": 8.406531627173726,
+      "min": 5.49427999575204
+    },
+    "batch_tps": {
+      "max": 33.076519567033756,
+      "median": 28.110041936537154,
+      "min": 23.680232612367178
+    },
+    "capped": 12,
+    "ended": 88,
+    "first_reply_s": {
+      "max": 15.844735333,
+      "median": 11.275454459,
+      "min": 8.693796625
+    },
+    "first_s": {
+      "max": 15.844735333,
+      "median": 11.275454459,
+      "min": 8.693796625
+    },
+    "max_swap_growth_bytes": 0,
+    "parsed": 96,
+    "peak_footprint_gb": 11.686702888,
+    "peak_rss_gb": 12.51966976,
+    "pooled_tps": 28.11952142765114,
+    "total_cpu_s": 686.967622,
+    "total_decode_s": 200.07452880999998,
+    "total_duplicate_selections": 551050,
+    "total_full_passes": 824,
+    "total_joint_passes": 1609,
+    "total_joint_selections": 2008704,
+    "total_joint_tokens": 5157,
+    "total_logical_read_bytes": 172415549440,
+    "total_passes": 2092,
+    "total_process_s": 506.6700294568436,
+    "total_queue_idle_s": 31.451286,
+    "total_read_join_s": 1.70213452999907,
+    "total_tokens": 5626,
+    "total_wall_s": 498.397821045,
+    "wall_s": {
+      "max": 26.1765725,
+      "median": 20.111672459,
+      "min": 14.356641875
+    }
+  },
+  "matched_answers": 100,
+  "matched_batches": 25,
+  "occupancy": [
+    {
+      "active": 1,
+      "seconds": 20.993964819,
+      "share": 0.10493072228567804,
+      "steps": 483,
+      "tokens": 469,
+      "tps": 22.339753545530606
+    },
+    {
+      "active": 2,
+      "seconds": 29.357369156,
+      "share": 0.146732166911057,
+      "steps": 420,
+      "tokens": 817,
+      "tps": 27.82946917547696
+    },
+    {
+      "active": 3,
+      "seconds": 37.03455916,
+      "share": 0.18510381796360362,
+      "steps": 365,
+      "tokens": 1069,
+      "tps": 28.864931141251365
+    },
+    {
+      "active": 4,
+      "seconds": 112.688635675,
+      "share": 0.5632332928396615,
+      "steps": 824,
+      "tokens": 3271,
+      "tps": 29.026884391729947
+    }
+  ],
+  "order": {
+    "four_first": {
+      "four": 27.710601069808334,
+      "n": 12,
+      "ratio": 1.2669762226762682,
+      "serial": 21.871445236181685
+    },
+    "serial_first": {
+      "four": 28.475958383077884,
+      "n": 13,
+      "ratio": 1.2683373029666243,
+      "serial": 22.451408088741843
+    }
+  },
+  "planned": 25,
+  "ratio": 1.2677034299946481,
+  "serial": {
+    "above_25": 1,
+    "active_n": 100,
+    "active_over_25": 22,
+    "active_tps": {
+      "max": 28.169018627646196,
+      "median": 23.174154364091883,
+      "min": 13.161866710161178
+    },
+    "batch_tps": {
+      "max": 25.229934724453,
+      "median": 22.03368391902572,
+      "min": 16.227612487401228
+    },
+    "capped": 12,
+    "ended": 88,
+    "first_reply_s": {
+      "max": 6.306701208,
+      "median": 5.014553042,
+      "min": 4.175349042
+    },
+    "first_s": {
+      "max": 6.306701208,
+      "median": 3.524953375,
+      "min": 1.879095708
+    },
+    "max_swap_growth_bytes": 0,
+    "parsed": 96,
+    "peak_footprint_gb": 11.490455312,
+    "peak_rss_gb": 12.337446912,
+    "pooled_tps": 22.18146670769034,
+    "total_cpu_s": 974.009225,
+    "total_decode_s": 253.63516642700003,
+    "total_duplicate_selections": 0,
+    "total_full_passes": 0,
+    "total_joint_passes": 0,
+    "total_joint_selections": 0,
+    "total_joint_tokens": 0,
+    "total_logical_read_bytes": 174817837056,
+    "total_passes": 5714,
+    "total_process_s": 646.9097739578574,
+    "total_queue_idle_s": 0,
+    "total_read_join_s": 50.94523729699789,
+    "total_tokens": 5626,
+    "total_wall_s": 639.091516251,
+    "wall_s": {
+      "max": 32.29014125,
+      "median": 25.397414375,
+      "min": 20.640820917
+    }
+  },
+  "tests_10x_fuel": {
+    "capped_pass": 0,
+    "generated": {
+      "assertion": 15,
+      "pass": 77,
+      "runtime": 4,
+      "syntax": 4
+    },
+    "reference": {
+      "pass": 100
+    }
+  },
+  "wall_wins": 25
+}

@@ -74,7 +74,7 @@ def trace_check(d):
     return requested,all_four
 
 
-def extract(work, archive, partial=False):
+def extract(work, archive, partial=False, occupancy=None):
     rows = load(archive)
     design = list(plan(rows))
     assert design == read(ROOT/'data/plan.json')
@@ -117,6 +117,12 @@ def extract(work, archive, partial=False):
             assert sched.get('mode',0)==(0 if serial else 4)
             assert not d['warm_bytes'] and not d['warm_s']
             selections,full = (0,0) if serial else trace_check(d)
+            if not serial and occupancy is not None:
+                for width in range(1,5):
+                    spans = [step for step in d['chain_steps'] if sum(p>0 for p in step[0])==width]
+                    occupancy.append(dict(batch=i+1,active=width,steps=len(spans),
+                                          tokens=sum(sum(t[3]) for t in spans),
+                                          seconds=sum(t[5] for t in spans)))
             tokens = sum(a['tokens']-1 for a in d['answers'])
             assert math.isclose(tokens,d['decode_s']*d['aggregate_decode_tps'],abs_tol=1e-5)
             assert d['wall_s']>=d['decode_s']>0
@@ -152,11 +158,13 @@ if __name__=='__main__':
     args = parser.parse_args()
     if not __debug__:
         raise RuntimeError('Run without -O to keep integrity checks enabled')
-    runs,answers = extract(args.work,args.archive,args.check_partial)
+    occupancy = []
+    runs,answers = extract(args.work,args.archive,args.check_partial,occupancy)
     failures = [read(f) for f in sorted(args.work.glob('failed-*.json'))]
     print(len(runs),'runs,',len(answers),'observations,',len(failures),'failed attempts')
     if not args.check_partial:
         write(ROOT/'data/runs.csv',runs)
         write(ROOT/'data/answers.csv',answers)
+        write(ROOT/'data/occupancy.csv',occupancy)
         public = [{k:v[k] for k in ('batch','attempt','start','end','exit')} for v in failures]
         (ROOT/'data/failures.json').write_text(json.dumps(public,indent=2)+'\n')

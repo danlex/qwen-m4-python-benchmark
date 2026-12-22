@@ -18,3 +18,7 @@ python3 isolated_tests.py "$WORK" --wasm "$WASM" --archive "$ARCHIVE"
 ```
 
 The public quality file contains outcome categories and response digests. The analyzer checks these against the serial digests. Regenerating code or testing it independently requires fresh traces. The report does not include raw generations.
+
+## Sensitivity check after observing one failed control
+
+One canonical solution, HumanEval/75, returned limit_or_trap under the original fuel setting. We kept [the original scores](data/quality.csv) and repeated the same 200 checks using a fresh instance per case with a 15 billion fuel allowance. Add `--sensitivity` to the evaluator command to create [the second table](data/quality_10x.csv). The only outcome that changed was the canonical solution for that task. It passed. All generated outcomes were identical. No response was regenerated.

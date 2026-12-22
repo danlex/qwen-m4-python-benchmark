@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Four Python requests on one Apple M4"
+message: "Cite this working paper and identify the revision of the measurements used."
+type: dataset
+authors:
+  - name: danlex
+    website: "https://github.com/danlex"
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/danlex/qwen-m4-python-benchmark"
+url: "https://github.com/danlex/qwen-m4-python-benchmark"
+abstract: "A paired benchmark of four-stream and serial Qwen3 inference on 100 Python requests, with an offline analysis and a working paper."
+keywords:
+  - mixture of experts
+  - CPU inference
+  - batching
+  - Python

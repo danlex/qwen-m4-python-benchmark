@@ -140,6 +140,29 @@ def compare(runs,answers,design):
     return data
 
 
+def describe_occupancy(runs,bins):
+    """Exploratory breakdown by live streams at the start of each decode step."""
+    parallel = [r for r in runs if r['mode']=='four']
+    assert len(bins)==4*len(parallel)
+    for r in parallel:
+        group = [b for b in bins if b['batch']==r['batch']]
+        assert sorted(b['active'] for b in group)==[1,2,3,4]
+        assert sum(b['steps'] for b in group)==r['passes']
+        assert sum(b['tokens'] for b in group)==r['tokens']
+        assert math.isclose(sum(b['seconds'] for b in group), r['decode_s'],abs_tol=1e-6)
+        assert sum(b['steps'] for b in group if b['active']==4)==r['full_passes']
+        assert sum(b['steps'] for b in group if b['active']>1)==r['joint_passes']
+    valid = {r['batch'] for r in parallel if r['matched']}
+    seconds = sum(r['decode_s'] for r in parallel if r['matched'])
+    results = []
+    for k in range(1,5):
+        group = [b for b in bins if b['batch'] in valid and b['active']==k]
+        obs = {key:sum(b[key] for b in group) for key in ('tokens','seconds','steps')}
+        results.append(dict(active=k,share=obs['seconds']/seconds,
+                            tps=obs['tokens']/obs['seconds'] if obs['seconds'] else None,**obs))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='Check the committed summary without overwriting it')
@@ -150,15 +173,20 @@ def main():
     assert len(design)==25 and len({t for g in design for t in g['ids']})==100
     runs,answers = (read_csv(DATA/p) for p in ('runs.csv','answers.csv'))
     data = compare(runs,answers,design)
+    data['occupancy'] = describe_occupancy(runs,read_csv(DATA/'occupancy.csv'))
     data['failed_attempts'] = len(json.loads((DATA/'failures.json').read_text()))
-    quality = DATA/'quality.csv'
-    if quality.exists():
+    for key,name in [('exploratory_tests','quality.csv'),('tests_10x_fuel','quality_10x.csv')]:
+        quality = DATA/name
+        if not quality.exists():
+            continue
         scores = read_csv(quality)
         refs = {a['task']:a for a in answers if a['mode']=='serial'}
         assert len(scores)==len(refs) and {r['task'] for r in scores}==set(refs)
         assert all(r['text_sha256']==refs[r['task']]['text_sha256'] for r in scores)
-        data['exploratory_tests'] = {k:{v:sum(r[k]==v for r in scores)
+        data[key] = {k:{v:sum(r[k]==v for r in scores)
             for v in sorted({r[k] for r in scores})} for k in ('reference','generated')}
+        data[key]['capped_pass'] = sum(r['generated']=='pass' and refs[r['task']]['tokens']==CAP
+                                        for r in scores)
     output = DATA/'summary.json'
     if args.check:
         assert data==json.loads(output.read_text()), 'Computed summary differs'
